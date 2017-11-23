@@ -1,4 +1,6 @@
-### Before we start, we need to do some preparations with the CLI.
+### Prepare to get some news
+Following this list, you should eventually end up with a web page that lets you fetch news articles from most news sites.
+
 
 #### Logging in
 Getting the access list. Make sure you pick `Sonat Playground` and not `Sonat Production`
