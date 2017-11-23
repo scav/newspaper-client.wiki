@@ -26,7 +26,12 @@ Creating a Docker registry is an important part of container managementl
 Now that you have all this ready, you need to get the images into {yourRepoName}.azurecr.io.
 
 ```shell
-docker pull
+$ docker pull coderpews/newspaper-app:0.9
+$ docker tag coderpews/newspaper-app:0.9 {yourRepoName}.azurecr.io/newspaper-app:0.9
+$ docker push yourRepoName}.azurecr.io/newspaper-app:0.9
+$ docker pull scav/newspaper-client:1
+$ docker tag scav/newspaper-client:1 {yourRepoName}.azurecr.io/newspaper-client:1
+$ docker push {yourRepoName}.azurecr.io/newspaper-client:1
 
 ```
 
