@@ -10,20 +10,21 @@ Sets the active account as the context
 
 #### Create a resource group
 You may already have done this, if you have, skip this step, unless you deleted the prior one.
-`$ az group create --name fagdagResource --location "South Central US"?`
+`$ az group create --name {someResourceGroup} --location "{AZ location}"?`
 
 #### Create registry
 Creating a Docker registry is an important part of container managementl
-`$ az acr create --name fagdagRegistry --resource-group fagdagResource --sku Basic`
+`$ az acr create --name { --resource-group {someResourceGroup} --sku Basic`
 `
 #### Login to ACR
-`$ az acr login --name fagdagRegistry`
+`$ az acr login --name {someRegistry}`
 
 ####Get registry url
-`$ az acr list --resource-group fagdagResource --query "[].{acrLoginServer:loginServer}" --output table`
+`$ az acr list --resource-group {someResourceGroup} --query "[].{acrLoginServer:loginServer}" --output table`
 
 #### Preparing the images
-Now that you have all this ready, you need to get the images into {yourRepoName}.azurecr.io.
+Now that you have all this ready, you need to get the images into {someRegistry}.azurecr.io.   
+This is how you do that.
 
 ```shell
 $ docker pull coderpews/newspaper-app:0.9
@@ -35,10 +36,9 @@ $ docker push {yourRepoName}.azurecr.io/newspaper-client:1
 
 ```
 
-- push them to {yourRepoName}.azurecr.io/name:tag
 
 #### Create a container and expose it (do this for both containers)
-`$ az container create --name newsapp --image {yourRepoName}.azurecr.io/name:tag --resource-group fagdagResource --ip-address public --port 1000`
+`$ az container create --name {containerName} --image {yourRepoName}.azurecr.io/name:tag --resource-group {someResourceGroup} --ip-address public --port {port}`
 
 #### Get the IP to reach the containers
-`$ az container show --name mycontainer --resource-group fagdagResource`
+`$ az container show --name {containerName} --resource-group {someResourceGroup}`
