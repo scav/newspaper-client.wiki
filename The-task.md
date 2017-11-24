@@ -49,3 +49,7 @@ Get both IP as they will be needed next.
 
 #### Go get some news
 Go to the IP and port of the frontend container and put the IP and port of the backend into the top box. In the second box, put the domain of a news site, such as nrk.no or tv2.no and wait for it to load. This can take some time, since it fetches 25 articles and prepares them. If it fails, you still succeeded at this point.
+
+#### CLEAN UP
+Delete all your stuff.   
+`az group delete -n test_{yourName}`
