@@ -16,7 +16,7 @@ You may already have done this, if you have, skip this step, unless you deleted 
 
 #### Create registry
 Creating a Docker registry is an important part of container managementl.   
-`$ az acr create --name --resource-group test_{yourName} --sku Basic`
+`$ az acr create --name {someRegistry} --resource-group test_{yourName} --sku Basic`
 `
 #### Login to ACR
 `$ az acr login --name {someRegistry}`
