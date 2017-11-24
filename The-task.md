@@ -3,7 +3,7 @@ Following this list, you should eventually end up with a web page that lets you 
 
 
 #### Logging in
-Getting the access list. Make sure you pick `Sonat Playground` and not `Sonat Production`
+Getting the access list. Make sure you pick `Sonat Playground` and not `Sonat Production`.  
 `$ az account list`
 
 #### Use the returned name to log in
@@ -11,11 +11,11 @@ Sets the active account as the context
 `$ az account set -s "Sonat Playground"`
 
 #### Create a resource group
-You may already have done this, if you have, skip this step, unless you deleted the prior one.
+You may already have done this, if you have, skip this step, unless you deleted the prior one.   
 `$ az group create --name {someResourceGroup} --location "{AZ location}"?`
 
 #### Create registry
-Creating a Docker registry is an important part of container managementl
+Creating a Docker registry is an important part of container managementl.   
 `$ az acr create --name --resource-group {someResourceGroup} --sku Basic`
 `
 #### Login to ACR
@@ -27,7 +27,7 @@ Creating a Docker registry is an important part of container managementl
 
 #### Preparing the images
 Now that you have all this ready, you need to get the images into {someRegistry}.azurecr.io.   
-This is how you do that.
+This is how you do that.   
 
 ```shell
 $ docker pull coderpews/newspaper-app:0.9
@@ -44,7 +44,7 @@ $ docker push {yourRepoName}.azurecr.io/newspaper-client:1
 `$ az container create --name {containerName} --image {yourRepoName}.azurecr.io/name:tag --resource-group {someResourceGroup} --ip-address public --port {port}`
 
 #### Get the IP to reach the containers
-Get both IP as they will be needed next.
+Get both IP as they will be needed next.   
 `$ az container show --name {containerName} --resource-group {someResourceGroup}`
 
 #### Go get some news
