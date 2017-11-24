@@ -12,17 +12,17 @@ Sets the active account as the context
 
 #### Create a resource group
 You may already have done this, if you have, skip this step, unless you deleted the prior one.   
-`$ az group create --name {someResourceGroup} --location "{AZ location}"?`
+`$ az group create --name test_{yourName} --location "{AZ location}"?`
 
 #### Create registry
 Creating a Docker registry is an important part of container managementl.   
-`$ az acr create --name --resource-group {someResourceGroup} --sku Basic`
+`$ az acr create --name --resource-group test_{yourName} --sku Basic`
 `
 #### Login to ACR
 `$ az acr login --name {someRegistry}`
 
 #### Get registry url
-`$ az acr list --resource-group {someResourceGroup} --query "[].{acrLoginServer:loginServer}" --output table`.  
+`$ az acr list --resource-group test_{yourName} --query "[].{acrLoginServer:loginServer}" --output table`.  
 ***{acrLoginServer:loginServer} should not be replaced.***  
 
 #### Preparing the images
@@ -41,11 +41,11 @@ $ docker push {yourRepoName}.azurecr.io/newspaper-client:1
 
 
 #### Create a container and expose it (do this for both containers)
-`$ az container create --name {containerName} --image {yourRepoName}.azurecr.io/name:tag --resource-group {someResourceGroup} --ip-address public --port {port}`
+`$ az container create --name {containerName} --image {yourRepoName}.azurecr.io/name:tag --resource-group test_{yourName} --ip-address public --port {port}`
 
 #### Get the IP to reach the containers
 Get both IP as they will be needed next.   
-`$ az container show --name {containerName} --resource-group {someResourceGroup}`
+`$ az container show --name {containerName} --resource-group test_{yourName}`
 
 #### Go get some news
 Go to the IP and port of the frontend container and put the IP and port of the backend into the top box. In the second box, put the domain of a news site, such as nrk.no or tv2.no and wait for it to load. This can take some time, since it fetches 25 articles and prepares them. If it fails, you still succeeded at this point.
