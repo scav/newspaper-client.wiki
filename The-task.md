@@ -21,7 +21,7 @@ Creating a Docker registry is an important part of container managementl
 #### Login to ACR
 `$ az acr login --name {someRegistry}`
 
-####Get registry url
+#### Get registry url
 `$ az acr list --resource-group {someResourceGroup} --query "[].{acrLoginServer:loginServer}" --output table`
 
 #### Preparing the images
