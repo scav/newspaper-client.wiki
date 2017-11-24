@@ -41,7 +41,7 @@ $ docker push {yourRepoName}.azurecr.io/newspaper-client:1
 
 
 #### Create a container and expose it (do this for both containers)
-`$ az container create --name {containerName} --image {yourRepoName}.azurecr.io/name:tag --resource-group test_{yourName} --ip-address public --port {port}`
+`$ az container create --name {containerName} --image {yourRepoName}.azurecr.io/name:tag --resource-group test_{yourName} --ip-address public --port {5000|80}`
 
 #### Get the IP to reach the containers
 Get both IP as they will be needed next.   
